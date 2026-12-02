@@ -25,23 +25,5 @@ A collection of Java programs developed as part of my Java Programming Lab cours
 - **IDE:** jGRASP
 
 
-## Repository Structure
 
-```text
-Java-Lab-Programs/
-│
-├── 01-Student-Management/
-├── 02-Book-Management/
-├── 03-Energy-Source/
-├── 04-Parking-Management/
-├── 05-Transaction-Packages/
-├── 06-Railway-Reservation/
-├── 07-Email-String-Operations/
-├── 08-Bus-Reservation/
-├── 09-Online-Examination/
-├── 10-Hospital-Patient-Records/
-├── 11-Bus-Route-Management/
-├── 12-College-Placement/
-│
-└── README.md
-```
+
