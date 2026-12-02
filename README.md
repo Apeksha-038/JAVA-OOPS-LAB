@@ -24,6 +24,8 @@ A collection of Java programs developed as part of my Java Programming Lab cours
 - **Programming Language:** Java
 - **IDE:** jGRASP
 
-
+## Student Details:
+- **Name: ** Apeksha Ashok Gaonkar
+- **USN: ** 1WA25CS038
 
 
