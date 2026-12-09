@@ -1,0 +1,127 @@
+
+import java.util.*;
+
+class Student {
+    String USN, Name, Branch;
+    double CGPA;
+
+    Student(String USN, String Name, String Branch, double CGPA) {
+        this.USN = USN;
+        this.Name = Name;
+        this.Branch = Branch;
+        this.CGPA = CGPA;
+    }
+
+    void display() {
+        System.out.println("USN: " + USN);
+        System.out.println("Name: " + Name);
+        System.out.println("Branch: " + Branch);
+        System.out.println("CGPA: " + CGPA);
+        System.out.println();
+    }
+}
+
+public class PlacementRegistration {
+    public static void main(String[] args) {
+
+        ArrayList<Student> list = new ArrayList<>();
+        HashMap<String, Student> map = new HashMap<>();
+
+        Scanner sc = new Scanner(System.in);
+
+        int choice;
+        String usn, name, branch;
+        double cgpa;
+
+        do {
+            System.out.println("\n--- PLACEMENT REGISTRATION ---");
+            System.out.println("1. Register Student   2. Search Student   3. Remove Student   4. Display All Students   5. Exit");
+
+            System.out.print("Enter choice: ");
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter USN: ");
+                    usn = sc.nextLine();
+
+                    if (map.containsKey(usn)) {
+                        System.out.println("Student already registered.");
+                        break;
+                    }
+
+                    System.out.print("Enter Name: ");
+                    name = sc.nextLine();
+
+                    System.out.print("Enter Branch: ");
+                    branch = sc.nextLine();
+
+                    System.out.print("Enter CGPA: ");
+                    cgpa = sc.nextDouble();
+
+                    Student s = new Student(usn, name, branch, cgpa);
+
+                    list.add(s);
+                    map.put(usn, s);
+
+                    System.out.println("Student registered successfully.");
+                    break;
+
+                case 2:
+                    System.out.print("Enter USN to search: ");
+                    usn = sc.nextLine();
+
+                    if (map.containsKey(usn)) {
+                        System.out.println("Student Found:");
+                        map.get(usn).display();
+                    } else {
+                        System.out.println("Student not found.");
+                    }
+                    break;
+
+                case 3:
+                    System.out.print("Enter USN to remove: ");
+                    usn = sc.nextLine();
+
+                    if (map.containsKey(usn)) {
+                        Student temp = map.remove(usn);
+                        list.remove(temp);
+
+                        System.out.println("Student removed successfully.");
+                    } else {
+                        System.out.println("Student not found.");
+                    }
+                    break;
+
+                case 4:
+                    if (list.isEmpty()) {
+                        System.out.println("No students registered.");
+                    } else {
+                        System.out.println("--- Registered Students ---");
+
+                        Iterator<Student> it = list.iterator();
+
+                        while (it.hasNext()) {
+                            Student st = it.next();
+                            st.display();
+                        }
+                    }
+                    break;
+
+                case 5:
+                    System.out.println("Exiting...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 5);
+
+        System.out.println("Submitted by: Apeksha Ashok Gaonkar");
+
+        sc.close();
+    }
+}
